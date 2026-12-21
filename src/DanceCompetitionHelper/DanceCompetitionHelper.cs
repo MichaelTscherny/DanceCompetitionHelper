@@ -16,6 +16,8 @@ using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
+using PdfSharp;
+
 using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -58,6 +60,12 @@ namespace DanceCompetitionHelper
                 Value = "1:30"
             },
         }.AsReadOnly();
+
+        static DanceCompetitionHelper()
+        {
+            // new vor PDFShart >= 6.5
+            PdfSharpLicense.SetAgplLicense();
+        }
 
         public DanceCompetitionHelper(
             DanceCompetitionHelperDbContext danceCompHelperDb,
